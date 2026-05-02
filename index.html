@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alkan·Rica — Energy Trading & Logistics</title>
+<meta name="description" content="Alkan Rica: a global energy trading house bridging Alkebulan and the Americas. Refined petroleum products from Baku to Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight: #0B0F1A;
+  --midnight-2: #131826;
+  --midnight-3: #1C2235;
+  --amber: #FFC72C;
+  --amber-deep: #C77800;
+  --ivory: #F4F1EA;
+  --ash: #8A92A6;
+  --line: rgba(255, 199, 44, 0.18);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--midnight);
+  color: var(--ivory);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); }
+.serif { font-family: 'Fraunces', serif; font-weight: 300; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 32px;
+  background: rgba(11, 15, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo svg { width: 36px; height: 36px; }
+.nav-logo .name {
+  font-weight: 800; letter-spacing: 0.12em; font-size: 14px; color: var(--ivory);
+}
+.nav-logo .name span { color: var(--amber); }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  color: var(--ivory); text-decoration: none; font-size: 13px;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--amber); }
+.nav-cta {
+  padding: 10px 22px; border: 1px solid var(--amber); color: var(--amber);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.3s; cursor: pointer; background: transparent;
+}
+.nav-cta:hover { background: var(--amber); color: var(--midnight); }
+
+@media (max-width: 768px) {
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative;
+  padding: 140px 0 100px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255, 199, 44, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(199, 120, 0, 0.08) 0%, transparent 50%);
+  z-index: 0;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 199, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 199, 44, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  z-index: 0;
+}
+.hero .container { position: relative; z-index: 2; }
+.hero-tag { margin-bottom: 32px; display: inline-flex; align-items: center; gap: 12px; }
+.hero-tag::before {
+  content: ''; width: 28px; height: 1px; background: var(--amber);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(48px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  color: var(--ivory);
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber);
+}
+.hero-sub {
+  max-width: 580px;
+  font-size: 18px;
+  color: var(--ash);
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+.hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--amber); color: var(--midnight);
+  padding: 18px 36px; border: none;
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary:hover { background: var(--ivory); transform: translateY(-2px); }
+.btn-secondary {
+  background: transparent; color: var(--ivory);
+  padding: 18px 0;
+  font-family: 'Inter', sans-serif; font-weight: 500;
+  font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+.ticker {
+  position: absolute;
+  bottom: 32px; left: 0; right: 0;
+  z-index: 3;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  background: rgba(11, 15, 26, 0.6);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex; gap: 60px;
+  animation: ticker 40s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--ash);
+  letter-spacing: 0.1em;
+}
+.ticker-item .label { color: var(--amber); font-weight: 500; }
+.ticker-item .val { color: var(--ivory); }
+.ticker-item .up { color: #4ADE80; }
+.ticker-item .down { color: #F87171; }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+section { padding: 140px 0; position: relative; }
+.section-head { margin-bottom: 80px; max-width: 720px; }
+.section-head .mono { display: block; margin-bottom: 24px; }
+.section-head h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.section-head h2 em { font-style: italic; color: var(--amber); font-weight: 400; }
+.section-head .lede {
+  margin-top: 28px;
+  font-size: 18px;
+  color: var(--ash);
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.heritage { background: var(--midnight-2); }
+.heritage-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+@media (max-width: 900px) { .heritage-grid { grid-template-columns: 1fr; gap: 48px; } }
+.heritage-mark {
+  position: sticky; top: 120px;
+  aspect-ratio: 1; max-width: 480px;
+  background: var(--midnight);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.heritage-mark svg { width: 75%; height: 75%; }
+.heritage-mark::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 199, 44, 0.08), transparent 60%);
+}
+.heritage-text p {
+  font-size: 17px; line-height: 1.85; color: var(--ivory);
+  margin-bottom: 24px;
+}
+.heritage-text p.intro {
+  font-family: 'Fraunces', serif; font-size: 26px;
+  font-weight: 300; line-height: 1.4; color: var(--ivory);
+  margin-bottom: 36px;
+}
+.heritage-text p.intro em { font-style: italic; color: var(--amber); }
+.etymology {
+  margin: 40px 0; padding: 28px 32px;
+  border-left: 2px solid var(--amber);
+  background: rgba(255, 199, 44, 0.04);
+}
+.etymology .name {
+  font-family: 'Fraunces', serif; font-weight: 600;
+  font-size: 20px; color: var(--amber);
+  margin-bottom: 6px;
+}
+.etymology .meaning { font-size: 14px; color: var(--ash); line-height: 1.6; }
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 768px) { .products-grid { grid-template-columns: 1fr; } }
+.product {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 48px 40px;
+  position: relative;
+  transition: background 0.4s;
+  cursor: default;
+}
+.product:hover { background: rgba(255, 199, 44, 0.03); }
+.product .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.2em; margin-bottom: 28px; display: block;
+}
+.product h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400; font-size: 32px;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.product .spec {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber-deep);
+  letter-spacing: 0.1em; margin-bottom: 20px;
+}
+.product p { color: var(--ash); font-size: 15px; line-height: 1.7; }
+
+.corridor { background: var(--midnight-2); position: relative; overflow: hidden; }
+.corridor-vis {
+  margin-top: 60px;
+  border: 1px solid var(--line);
+  background: var(--midnight);
+  padding: 60px 40px;
+  position: relative;
+}
+.corridor-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px; margin-top: 60px;
+  padding-top: 60px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 768px) { .corridor-stats { grid-template-columns: repeat(2, 1fr); } }
+.stat .num {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 56px; line-height: 1;
+  color: var(--amber); letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.stat .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ash);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+.markets-list {
+  display: grid; gap: 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.market-row {
+  display: grid; grid-template-columns: 80px 200px 1fr 180px;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.4s, background 0.4s;
+}
+.market-row:hover { padding-left: 16px; background: rgba(255, 199, 44, 0.02); }
+@media (max-width: 768px) {
+  .market-row { grid-template-columns: 60px 1fr; gap: 16px; }
+  .market-row .desc, .market-row .vol { display: none; }
+}
+.market-row .num { font-family: 'JetBrains Mono', monospace; color: var(--amber); font-size: 12px; }
+.market-row .country {
+  font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px;
+  color: var(--ivory);
+}
+.market-row .desc { color: var(--ash); font-size: 14px; }
+.market-row .vol {
+  text-align: right; font-family: 'JetBrains Mono', monospace;
+  color: var(--amber-deep); font-size: 12px; letter-spacing: 0.1em;
+}
+
+.approach { background: var(--midnight-2); }
+.approach-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 40px; margin-top: 60px;
+}
+@media (max-width: 900px) { .approach-grid { grid-template-columns: 1fr; } }
+.approach-card {
+  background: var(--midnight);
+  border: 1px solid var(--line);
+  padding: 40px 32px;
+  position: relative;
+  transition: transform 0.4s, border-color 0.4s;
+}
+.approach-card:hover { transform: translateY(-6px); border-color: var(--amber); }
+.approach-card .icon {
+  width: 48px; height: 48px;
+  margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--amber); color: var(--amber);
+}
+.approach-card h3 {
+  font-family: 'Fraunces', serif; font-weight: 400;
+  font-size: 24px; margin-bottom: 14px;
+}
+.approach-card p { color: var(--ash); font-size: 15px; line-height: 1.7; }
+
+.cta-section {
+  text-align: center; padding: 160px 0;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 199, 44, 0.08), transparent 60%),
+    var(--midnight);
+}
+.cta-section h2 {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.05; max-width: 900px; margin: 0 auto 40px;
+  letter-spacing: -0.02em;
+}
+.cta-section h2 em { font-style: italic; color: var(--amber); }
+
+footer {
+  background: var(--midnight);
+  border-top: 1px solid var(--line);
+  padding: 80px 0 40px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+}
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.footer-brand .nav-logo { margin-bottom: 24px; }
+.footer-brand p { color: var(--ash); font-size: 14px; line-height: 1.7; max-width: 320px; }
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.footer-col a {
+  display: block; color: var(--ash); text-decoration: none;
+  font-size: 14px; padding: 6px 0; transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--ivory); }
+.footer-col p { color: var(--ash); font-size: 14px; line-height: 1.7; padding: 4px 0; }
+.footer-bottom {
+  margin-top: 60px; padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ash); letter-spacing: 0.1em;
+}
+@media (max-width: 600px) { .footer-bottom { flex-direction: column; gap: 12px; } }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s, transform 0.9s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" style="text-decoration:none;">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="200" height="200" rx="36" fill="#0B0F1A" stroke="#FFC72C" stroke-width="2"/>
+      <g transform="translate(30,30)">
+        <path d="M70 0 L135 38 L135 102 L70 140 L5 102 L5 38 Z" fill="none" stroke="#FFC72C" stroke-width="3"/>
+        <path d="M28 112 Q40 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+        <path d="M112 112 Q100 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+        <line x1="40" y1="80" x2="100" y2="80" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="70" cy="80" r="6" fill="#0B0F1A" stroke="#FFC72C" stroke-width="2.5"/>
+      </g>
+    </svg>
+    <span class="name">ALKAN<span>·</span>RICA</span>
+  </a>
+  <div class="nav-links">
+    <a href="#heritage">Heritage</a>
+    <a href="#products">Products</a>
+    <a href="#corridor">Corridor</a>
+    <a href="#markets">Markets</a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag mono">EST. 2014  ·  Maryland  ·  Nairobi  ·  Baku</div>
+    <h1>Energy that crosses<br><em>continents.</em></h1>
+    <p class="hero-sub">
+      Alkan·Rica is a global energy trading house moving refined petroleum products
+      from the Caspian to the heart of Africa — connecting the markets of Alkebulan
+      to a network of suppliers across three continents.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Our Capabilities →</a>
+      <a href="#contact" class="btn-secondary">Trade Inquiries →</a>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="label">BRENT</span><span class="val">$78.42</span><span class="up">▲ 0.61</span></span>
+      <span class="ticker-item"><span class="label">WTI</span><span class="val">$74.18</span><span class="up">▲ 0.43</span></span>
+      <span class="ticker-item"><span class="label">AGO PLATTS FOB AG</span><span class="val">$92.07</span><span class="down">▼ 0.18</span></span>
+      <span class="ticker-item"><span class="label">JET A1 CIF NWE</span><span class="val">$98.34</span><span class="up">▲ 0.27</span></span>
+      <span class="ticker-item"><span class="label">PMS PLATTS MED</span><span class="val">$88.92</span><span class="up">▲ 0.51</span></span>
+      <span class="ticker-item"><span class="label">CORRIDOR · MOMBASA → KAMPALA</span><span class="val">OPEN</span></span>
+      <span class="ticker-item"><span class="label">BRENT</span><span class="val">$78.42</span><span class="up">▲ 0.61</span></span>
+      <span class="ticker-item"><span class="label">WTI</span><span class="val">$74.18</span><span class="up">▲ 0.43</span></span>
+      <span class="ticker-item"><span class="label">AGO PLATTS FOB AG</span><span class="val">$92.07</span><span class="down">▼ 0.18</span></span>
+      <span class="ticker-item"><span class="label">JET A1 CIF NWE</span><span class="val">$98.34</span><span class="up">▲ 0.27</span></span>
+      <span class="ticker-item"><span class="label">PMS PLATTS MED</span><span class="val">$88.92</span><span class="up">▲ 0.51</span></span>
+      <span class="ticker-item"><span class="label">CORRIDOR · MOMBASA → KAMPALA</span><span class="val">OPEN</span></span>
+    </div>
+  </div>
+</header>
+
+<section id="heritage" class="heritage">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">01 — Heritage</span>
+      <h2>A name carrying<br>the weight of <em>two worlds.</em></h2>
+    </div>
+
+    <div class="heritage-grid">
+      <div class="heritage-mark reveal">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(30,30)">
+            <path d="M70 0 L135 38 L135 102 L70 140 L5 102 L5 38 Z" fill="none" stroke="#FFC72C" stroke-width="3"/>
+            <path d="M28 112 Q40 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 112 Q100 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+            <line x1="40" y1="80" x2="100" y2="80" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="70" cy="80" r="6" fill="#0B0F1A" stroke="#FFC72C" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="heritage-text reveal">
+        <p class="intro">
+          Our name is not an accident. It is a <em>cartography</em> — a bridge built
+          out of two ancient words for two continents that have always traded with each other.
+        </p>
+
+        <div class="etymology">
+          <div class="name">ALKAN</div>
+          <div class="meaning">From <strong>Alkebulan</strong> — the oldest indigenous name for the African continent. "The mother of mankind." A reminder of the home market we serve.</div>
+        </div>
+
+        <div class="etymology">
+          <div class="name">RICA</div>
+          <div class="meaning">From <strong>Amerrique</strong> — the indigenous root of "America," the New World. A reminder of the international standards, capital, and reach we bring.</div>
+        </div>
+
+        <p>
+          Founded by <strong>Captain Bootsy Mutiso</strong> with operating headquarters in
+          Rockville, Maryland and a regional desk in Nairobi, Alkan·Rica was built to do
+          what the global majors do — but for the African market specifically: source the
+          right barrel, finance it credibly, move it through the right corridor, and
+          deliver it on spec, on time.
+        </p>
+
+        <p>
+          Today we trade refined petroleum products out of Baku, Azerbaijan into nine East,
+          Central, and Southern African markets. Our edge is not size — it is precision,
+          relationships, and the cultural fluency of operating across the Atlantic and the
+          Indian Ocean simultaneously.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">02 — Capabilities</span>
+      <h2>Refined products, <em>delivered to spec.</em></h2>
+      <p class="lede">
+        We trade Euro-5 grade refined petroleum products lifted out of the Heydar Aliyev
+        Refinery in Baku and the SOCAR STAR Refinery in Aliağa, Turkey. Every cargo is
+        backed by certificates of quality, quantity, and origin from internationally
+        accredited inspectors.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product reveal">
+        <span class="num">01</span>
+        <h3>Automotive Gasoil (AGO)</h3>
+        <div class="spec">EN 590  ·  10 PPM SULPHUR  ·  EURO-5</div>
+        <p>Ultra-low sulphur diesel for road transport, mining, and standby power generation across the East and Central African market — the backbone of regional industrial demand.</p>
+      </div>
+
+      <div class="product reveal">
+        <span class="num">02</span>
+        <h3>Premium Motor Spirit</h3>
+        <div class="spec">PMS  ·  RON 92 / RON 95  ·  EURO-5</div>
+        <p>High-octane unleaded gasoline meeting AI-92 and AI-95 specifications for retail networks and bulk commercial offtakers across the Northern and Central corridors.</p>
+      </div>
+
+      <div class="product reveal">
+        <span class="num">03</span>
+        <h3>Aviation Turbine Fuel</h3>
+        <div class="spec">JET A-1  ·  DEF STAN 91-091</div>
+        <p>Aviation-grade kerosene supplied to airline JV programs and FBO operators. Lifted from STAR Refinery — already certified supplier to Istanbul Airport at scale.</p>
+      </div>
+
+      <div class="product reveal">
+        <span class="num">04</span>
+        <h3>Liquefied Petroleum Gas</h3>
+        <div class="spec">LPG  ·  PROPANE / BUTANE MIX</div>
+        <p>Bulk LPG cargoes for cooking, industrial heat, and emerging clean-cooking distribution programs across Kenya, Uganda, and the Great Lakes region.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="corridor" class="corridor">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">03 — The Corridor</span>
+      <h2>Baku to Boma —<br><em>one supply chain.</em></h2>
+      <p class="lede">
+        Our trade flow lifts product from the Caspian, transits the Black Sea or Mediterranean
+        via SOCAR's Aliağa terminal, and discharges at Mombasa — feeding the KPC pipeline
+        network and onward truck/rail movement into nine inland markets.
+      </p>
+    </div>
+
+    <div class="corridor-vis reveal">
+      <svg viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#FFC72C"/>
+          </marker>
+        </defs>
+
+        <line x1="120" y1="120" x2="320" y2="180" stroke="#FFC72C" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+        <line x1="320" y1="180" x2="720" y2="220" stroke="#FFC72C" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+        <line x1="720" y1="220" x2="950" y2="120" stroke="#FFC72C" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+        <line x1="720" y1="220" x2="980" y2="200" stroke="#FFC72C" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+        <line x1="720" y1="220" x2="970" y2="280" stroke="#FFC72C" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+        <line x1="720" y1="220" x2="1020" y2="320" stroke="#FFC72C" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+
+        <g>
+          <circle cx="120" cy="120" r="9" fill="#FFC72C"/>
+          <text x="120" y="100" fill="#F4F1EA" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600">BAKU</text>
+          <text x="120" y="148" fill="#8A92A6" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">SOURCE  ·  HAOR</text>
+        </g>
+        <g>
+          <circle cx="320" cy="180" r="9" fill="#FFC72C"/>
+          <text x="320" y="160" fill="#F4F1EA" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600">ALIAĞA</text>
+          <text x="320" y="208" fill="#8A92A6" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">STAR REFINERY</text>
+        </g>
+        <g>
+          <circle cx="720" cy="220" r="11" fill="#FFC72C" stroke="#F4F1EA" stroke-width="1.5"/>
+          <text x="720" y="200" fill="#F4F1EA" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700">MOMBASA</text>
+          <text x="720" y="248" fill="#8A92A6" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2">KIPEVU TERMINAL</text>
+        </g>
+        <g font-family="Inter" font-size="12" font-weight="500" fill="#F4F1EA">
+          <circle cx="950" cy="120" r="5" fill="#FFC72C"/><text x="965" y="124">Uganda · Rwanda</text>
+          <circle cx="980" cy="200" r="5" fill="#FFC72C"/><text x="995" y="204">Eastern DRC</text>
+          <circle cx="970" cy="280" r="5" fill="#FFC72C"/><text x="985" y="284">Zambia · Malawi</text>
+          <circle cx="1020" cy="320" r="5" fill="#FFC72C"/><text x="1035" y="324">Zimbabwe · Madagascar</text>
+        </g>
+
+        <text x="220" y="320" fill="#8A92A6" font-family="JetBrains Mono" font-size="10" letter-spacing="2">CASPIAN  ·  SOURCING</text>
+        <text x="500" y="320" fill="#8A92A6" font-family="JetBrains Mono" font-size="10" letter-spacing="2">MEDITERRANEAN  ·  TRANSIT</text>
+        <text x="850" y="320" fill="#8A92A6" font-family="JetBrains Mono" font-size="10" letter-spacing="2">EAST AFRICA  ·  DELIVERY</text>
+      </svg>
+    </div>
+
+    <div class="corridor-stats">
+      <div class="stat reveal">
+        <div class="num">9</div>
+        <div class="label">Markets Served</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">120K</div>
+        <div class="label">MT Monthly Target</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">EU-5</div>
+        <div class="label">Product Standard</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">24/7</div>
+        <div class="label">Operations Desk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">04 — Markets</span>
+      <h2>Nine markets.<br><em>One trading desk.</em></h2>
+      <p class="lede">
+        Our network was built deliberately around the high-growth, supply-constrained
+        corridors of East, Central, and Southern Africa — markets where Africa's refined
+        product demand is forecast to climb past 6 million bbl/d by 2050.
+      </p>
+    </div>
+
+    <div class="markets-list">
+      <div class="market-row reveal">
+        <span class="num">01</span>
+        <span class="country">Kenya</span>
+        <span class="desc">Domestic distributor offtake & regional re-export hub via Mombasa</span>
+        <span class="vol">PRIMARY ENTRY POINT</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">02</span>
+        <span class="country">Uganda</span>
+        <span class="desc">~70% of Mombasa transit fuel; pipeline + Kisumu jetty discharge</span>
+        <span class="vol">7M L/DAY MARKET</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">03</span>
+        <span class="country">DR Congo</span>
+        <span class="desc">Eastern DRC mining belt — diesel-driven copper & cobalt operations</span>
+        <span class="vol">HIGH-MARGIN</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">04</span>
+        <span class="country">Zambia</span>
+        <span class="desc">Copperbelt power generation & Lobito Corridor mining demand</span>
+        <span class="vol">GROWING DEMAND</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">05</span>
+        <span class="country">Malawi</span>
+        <span class="desc">Landlocked supply via Beira/Dar; ESCOM diesel power displacement</span>
+        <span class="vol">STRATEGIC</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">06</span>
+        <span class="country">Zimbabwe</span>
+        <span class="desc">Mining-led diesel demand; structural FX-backed offtake structures</span>
+        <span class="vol">SECURED PAYMENT</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">07</span>
+        <span class="country">Madagascar</span>
+        <span class="desc">Island market with concentrated import demand; jet fuel for tourism</span>
+        <span class="vol">NICHE / PREMIUM</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">08</span>
+        <span class="country">Rwanda</span>
+        <span class="desc">Pipeline extension target — through Eldoret-Kampala-Kigali corridor</span>
+        <span class="vol">EMERGING</span>
+      </div>
+      <div class="market-row reveal">
+        <span class="num">09</span>
+        <span class="country">Burundi</span>
+        <span class="desc">Lake Victoria multimodal supply; new Mahathi jetty access</span>
+        <span class="vol">DEVELOPMENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mono">05 — Approach</span>
+      <h2>How we <em>actually</em> trade.</h2>
+      <p class="lede">
+        The oil trading business is won and lost on three things: where you source, how
+        you finance, and who trusts you to deliver. We've built our model around all three.
+      </p>
+    </div>
+
+    <div class="approach-grid">
+      <div class="approach-card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>
+          </svg>
+        </div>
+        <h3>Sourcing Mandate</h3>
+        <p>We operate under a sales mandate from a tier-one Caspian refinery, giving us guaranteed allocation, transparent pricing tied to Platts benchmarks, and the ability to confirm cargo without speculation.</p>
+      </div>
+
+      <div class="approach-card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h2"/>
+          </svg>
+        </div>
+        <h3>Trade Finance</h3>
+        <p>Cargoes are structured on a back-to-back basis with confirmed Standby Letters of Credit (SBLC) and Documentary Letters of Credit (DLC) issued by top-50 international banks. Capital efficiency without exposure.</p>
+      </div>
+
+      <div class="approach-card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/>
+          </svg>
+        </div>
+        <h3>Logistics Network</h3>
+        <p>Vessel chartering through established Mediterranean shipping desks; discharge slot management with KPA/KPC at Mombasa; and trucking partnerships across the Northern and Central corridors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="container reveal">
+    <h2>Looking for a <em>credible</em> partner<br>in African energy?</h2>
+    <p class="lede" style="max-width:680px;margin:0 auto 56px;">
+      Whether you're a refinery, an offtaker, a financier, or a government counterpart —
+      we keep our trade desk open. Tell us what you need.
+    </p>
+    <a href="mailto:bootsy@alkanrica.com" class="btn-primary">bootsy@alkanrica.com →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+            <rect x="0" y="0" width="200" height="200" rx="36" fill="#0B0F1A" stroke="#FFC72C" stroke-width="2"/>
+            <g transform="translate(30,30)">
+              <path d="M70 0 L135 38 L135 102 L70 140 L5 102 L5 38 Z" fill="none" stroke="#FFC72C" stroke-width="3"/>
+              <path d="M28 112 Q40 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+              <path d="M112 112 Q100 28 70 28" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/>
+              <line x1="40" y1="80" x2="100" y2="80" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="70" cy="80" r="6" fill="#0B0F1A" stroke="#FFC72C" stroke-width="2.5"/>
+            </g>
+          </svg>
+          <span class="name">ALKAN<span>·</span>RICA</span>
+        </div>
+        <p>A global energy trading house bridging Alkebulan and the Americas. Refined petroleum from the Caspian, delivered into Africa.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Headquarters</h4>
+        <p>1 Research Court<br>Suite 450, Rockville<br>Maryland 20850 · USA</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Regional Office</h4>
+        <p>Nairobi · Kenya<br>+254 722 518 228<br>+1 240 403 2637</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Trade Desk</h4>
+        <p><a href="mailto:bootsy@alkanrica.com">bootsy@alkanrica.com</a></p>
+        <h4 style="margin-top:24px;">Operations</h4>
+        <p>Baku · Aliağa · Mombasa</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ALKAN·RICA OIL & GAS  ·  ALL RIGHTS RESERVED</span>
+      <span>YOUR RELIABLE TRADING PARTNER</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
